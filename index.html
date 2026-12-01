@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ujian PAI Kelas XI - SMK Negeri 22 Jakarta</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#f1f5f9;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--blue:#2563eb;--blue-d:#1d4ed8;--soft:#f8fafc}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,sans-serif}
+body.locked{-webkit-user-select:none;user-select:none}
+.wrap{max-width:690px;margin:0 auto;padding:40px 16px}
+.wrap.wide{max-width:860px;padding-top:76px}
+.card{background:#fff;border:1px solid #e8edf5;border-radius:20px;padding:36px 40px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--blue)}
+.eyebrow.red{color:#be123c}
+h1{margin:2px 0 4px;font-size:24px;font-weight:800;letter-spacing:-.01em}
+.sub{margin:0;font-size:12.5px;color:var(--mut)}
+hr{border:0;border-top:1px solid #eef2f7;margin:20px 0 22px}
+.lb{display:block;margin:0 0 6px;font-size:12px;font-weight:700;color:#1e293b}
+.field{margin-bottom:18px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+input[type=text]{width:100%;height:44px;padding:0 14px;border:1px solid #cbd5e1;border-radius:10px;font:inherit;background:#fff;color:var(--ink);outline:0}
+input[type=text]:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.alert{padding:16px 18px;border-radius:12px;font-size:14px;font-weight:500;background:#fff1f2;border:1px solid #fecdd3;color:#be123c;margin-bottom:22px}
+.alert.warn{background:#fffbeb;border-color:#fde68a;color:#92400e}
+.alert.ok{background:#ecfdf5;border-color:#a7f3d0;color:#047857}
+.pledge{display:flex;gap:12px;align-items:flex-start;padding:16px 18px;border:1px solid var(--line);background:var(--soft);border-radius:12px;font-size:13.5px;color:#334155;margin:4px 0 18px;cursor:pointer}
+.pledge input{width:18px;height:18px;margin-top:2px;accent-color:var(--blue);flex:none}
+.btn-p{display:block;width:100%;height:52px;border:0;border-radius:14px;background:var(--blue);color:#fff;font:700 14.5px Inter,sans-serif;cursor:pointer;transition:.15s}
+.btn-p:hover{background:var(--blue-d)}
+.btn-p.sm{width:auto;height:44px;padding:0 22px;font-size:13.5px;border-radius:12px}
+.btn{height:44px;padding:0 20px;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:#1e293b;font:600 13.5px Inter,sans-serif;cursor:pointer}
+.btn:hover:not(:disabled){background:var(--soft)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+
+/* Kiosk bar */
+#kiosk-bar{position:fixed;inset:0 0 auto 0;height:52px;z-index:40;background:#0f172a;color:#cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 20px;font-size:13px;box-shadow:0 2px 12px rgba(0,0,0,.25)}
+.kb{display:flex;align-items:center;gap:14px;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border-radius:999px;background:rgba(34,197,94,.15);border:1px solid rgba(74,222,128,.45);color:#4ade80;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;background:#4ade80;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.kb b{font-variant-numeric:tabular-nums;font-size:15px;color:#fff}
+.kb b.low{color:#fca5a5}
+.viol{padding:4px 10px;border-radius:8px;background:rgba(255,255,255,.08);font-size:12px;font-weight:700;white-space:nowrap}
+.viol.hot{background:#be123c;color:#fff}
+#who{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#94a3b8}
+
+/* Soal */
+.q{padding:28px 32px;margin-bottom:16px}
+.qh{display:flex;gap:8px;margin-bottom:16px}
+.chip{padding:4px 10px;border-radius:8px;font-size:12px;font-weight:700;background:#eff6ff;color:var(--blue-d)}
+.chip.g{background:#f1f5f9;color:#475569}
+.qt{margin:0 0 12px;font-size:15.5px;font-weight:500;line-height:1.7}
+.ar{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 18px;margin:0 0 12px}
+.arabic-text{font-family:Amiri,serif;direction:rtl;unicode-bidi:isolate;line-height:2.2;font-size:26px;margin:0;text-align:right}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:1px solid #dbe3ee;border-radius:12px;background:#fff;font:inherit;font-size:14.5px;color:#1e293b;cursor:pointer;transition:.12s}
+.opt:hover{border-color:#93c5fd;background:#f8fbff}
+.opt.on{border-color:var(--blue);background:#eff6ff;box-shadow:0 0 0 1px var(--blue)}
+.k{flex:none;width:28px;height:28px;border-radius:8px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700;display:grid;place-items:center}
+.opt.on .k{background:var(--blue);color:#fff}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-bottom:16px}
+.gh{display:flex;justify-content:space-between;margin-bottom:12px;font-size:12.5px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:8px;margin-bottom:20px}
+.num{height:40px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;font:600 13px Inter,sans-serif;color:#334155;cursor:pointer}
+.num.done{background:#dbeafe;border-color:#93c5fd;color:#1e40af}
+.num.cur{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Overlay & hasil */
+.ov{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px}
+#ov-viol{z-index:70}
+.modal{background:#fff;border-radius:20px;max-width:480px;width:100%;padding:30px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.modal h2{margin:2px 0 14px;font-size:21px;font-weight:800}
+.modal p{margin:0 0 16px;color:#475569;font-size:13.5px}
+.acts{display:flex;gap:10px}.acts>*{flex:1}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-bottom:18px}
+.st{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.st b{display:block;font-size:22px;font-weight:800}
+.st span{font-size:11.5px;color:var(--mut)}
+.st.main{background:#eff6ff;border-color:#bfdbfe}.st.main b{color:var(--blue-d)}
+.log{margin:6px 0 0;padding-left:20px;font-size:12.5px;color:#475569}
+@media(max-width:560px){.card{padding:26px 20px}.row{grid-template-columns:1fr}.q{padding:20px}#who{display:none}}
+</style>
+</head>
+<body>
+
+<!-- KIOSK MODE BAR (tampil saat ujian berlangsung / layar penuh) -->
+<header id="kiosk-bar" hidden>
+  <div class="kb">
+    <span class="pill"><i class="dot"></i>Kiosk Mode</span>
+    <span>Waktu Ujian: <b id="tot">90 Menit</b> &nbsp;•&nbsp; Sisa <b id="tl">90:00</b></span>
+  </div>
+  <div class="kb"><span id="who"></span><span id="vc" class="viol">Pelanggaran 0/5</span></div>
+</header>
+
+<!-- LOGIN -->
+<div class="wrap" id="s-login">
+  <section class="card">
+    <div class="eyebrow">SMK Negeri 22 Jakarta</div>
+    <h1>Ujian PAI &amp; Budi Pekerti</h1>
+    <p class="sub" id="l-sub"></p>
+    <hr>
+    <div id="l-alert" class="alert" hidden></div>
+    <div class="field"><label class="lb" for="f-nama">Nama Lengkap Peserta *</label>
+      <input type="text" id="f-nama" autocomplete="off" placeholder="Nama lengkap sesuai absen"></div>
+    <div class="row">
+      <div class="field"><label class="lb" for="f-nis">NIS *</label>
+        <input type="text" id="f-nis" autocomplete="off" inputmode="numeric" placeholder="Nomor Induk Siswa"></div>
+      <div class="field"><label class="lb" for="f-kelas">Kelas *</label>
+        <input type="text" id="f-kelas" autocomplete="off" placeholder="Contoh: XI TKJ 3"></div>
+    </div>
+    <label class="pledge"><input type="checkbox" id="f-janji"><span>Saya berjanji mengerjakan ujian dengan jujur. Saya memahami bahwa berpindah tab, keluar layar penuh, menyalin teks, atau mengambil tangkapan layar akan otomatis tercatat sebagai pelanggaran. Setelah <span class="mx">5</span> kali pelanggaran, lembar ujian saya akan terblokir.</span></label>
+    <button class="btn-p" id="btn-start">Masuk Layar Penuh &amp; Mulai Ujian</button>
+  </section>
+</div>
+
+<!-- UJIAN -->
+<div class="wrap wide" id="s-exam" hidden>
+  <section class="card q">
+    <div class="qh"><span class="chip" id="q-no"></span><span class="chip g" id="q-bab"></span></div>
+    <div id="q-body"></div>
+  </section>
+  <div class="nav"><button class="btn" id="b-prev">← Sebelumnya</button><button class="btn" id="b-next">Selanjutnya →</button></div>
+  <section class="card q">
+    <div class="gh"><span>Navigasi Soal</span><span>Terjawab <span id="prog">0 / 0</span></span></div>
+    <div class="grid" id="grid"></div>
+    <button class="btn-p sm" id="b-finish">Kumpulkan Jawaban</button>
+  </section>
+</div>
+
+<!-- HASIL / TERBLOKIR -->
+<div class="wrap" id="s-end" hidden>
+  <section class="card">
+    <div class="eyebrow">SMK Negeri 22 Jakarta</div>
+    <h1 id="e-title"></h1>
+    <p class="sub" id="e-sub"></p>
+    <hr>
+    <div id="e-alert" class="alert"></div>
+    <div class="stats" id="e-stats"></div>
+    <label class="lb">Catatan Pelanggaran</label>
+    <ol class="log" id="e-log"></ol>
+  </section>
+</div>
+
+<!-- POP-UP PELANGGARAN -->
+<div class="ov" id="ov-viol" hidden>
+  <div class="modal">
+    <div class="eyebrow red">Peringatan</div>
+    <h2>Pelanggaran Terdeteksi</h2>
+    <div class="alert" id="v-reason"></div>
+    <p id="v-info"></p>
+    <p id="v-err" style="color:#be123c;font-weight:600" hidden></p>
+    <button class="btn-p" id="b-return">Kembali ke Layar Penuh &amp; Lanjutkan</button>
+  </div>
+</div>
+
+<!-- POP-UP KONFIRMASI -->
+<div class="ov" id="ov-conf" hidden>
+  <div class="modal">
+    <div class="eyebrow">Konfirmasi</div>
+    <h2>Kumpulkan jawaban?</h2>
+    <p id="c-info"></p>
+    <div class="acts"><button class="btn" id="b-cancel">Kembali</button><button class="btn-p sm" id="b-ok">Ya, Kumpulkan</button></div>
+  </div>
+</div>
+
+<script>
+        // =====================================================================
+        // BANK SOAL PAI KELAS XI (BAB 1 - BAB 6) SESUAI BUKU TEKS KURIKULUM MERDEKA
+        // =====================================================================
+        const chaptersData = {
+            1: {
+                title: "Bab 1: Membiasakan Berpikir Kritis dan Semangat Mencintai Iptek",
+                shortTitle: "Bab 1",
+                subtitle: "Q.S. Ali 'Imrān/3: 190-191 dan Q.S. ar-Rahmān/55: 33",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Saat itu Rasulullah Saw. bersama istrinya, Aisyah Ra. lalu beliau minta izin untuk beribadah. Lama sekali sampai menjelang subuh, bahkan menangis tersedu-sedu, karena begitu dalamnya perenungan ayat yang dibaca. Adapun ayat yang dibaca adalah ....",
+                        options: {
+                            A: "Q.S. al-Baqarah/2: 190-191",
+                            B: "Q.S. Ali 'Imrān/3: 190-191",
+                            C: "Q.S. an-Nisā'/4: 150-151",
+                            D: "Q.S. al-Māidah/5: 109-110",
+                            E: "Q.S. al-An'ām/6: 140-141"
+                        },
+                        answer: "B",
+                        explanation: "Sebagaimana diriwayatkan oleh Ibnu Hibban dari Aisyah Ra., ayat yang direnungkan Rasulullah Saw. hingga menangis tersedu-sedu menjelang subuh adalah Q.S. Ali 'Imrān/3: 190-191."
+                    },
+                    {
+                        number: 2,
+                        text: "Perhatikan Q.S. Ali 'Imrān/3: 190 ini!",
+                        arabic: "إِنَّ فِي خَلْقِ السَّمَوتِ وَالْأَرْضِ وَاخْتِلَافِ الَّيْلِ وَالنَّهَارِ لَآيَتٍ لِّأُولِي الْأَلْبَابِ",
+                        textAfter: "Berdasarkan ayat tersebut, kata yang menunjukkan hukum bacaan Mad Thabi'i adalah ....",
+                        options: {
+                            A: "إِنَّ فِي خَلْقِ",
+                            B: "السَّمَوتِ وَالْأَرْضِ",
+                            C: "وَاخْتِلَافِ الَّيْلِ",
+                            D: "لَآيَتٍ لِّأُولِي",
+                            E: "لِّأُولِي الْأَلْبَابِ"
+                        },
+                        answer: "B",
+                        explanation: "Pada lafal السَّمٰوٰتِ terdapat fathah berdiri pada huruf mim dan wawu yang dibaca panjang 2 harakat (Mad Thabi'i)."
+                    },
+                    {
+                        number: 3,
+                        text: "Perhatikan potongan Q.S. Ali 'Imrān/3: 191 berikut ini!",
+                        arabic: "رَبَّنَا مَا خَلَقْتَ هَذَا بَاطِلًا",
+                        textAfter: "Berdasarkan potongan ayat tersebut, yang termasuk isi dan kandungannya adalah ....",
+                        options: {
+                            A: "penciptaan yang sia-sia",
+                            B: "kebebasan dalam berpikir",
+                            C: "berpikir kritis yang terukur",
+                            D: "tidak ada yang sia-sia semua ciptaan Allah",
+                            E: "berpikir dan berzikir yang menjadi satu tarikan nafas"
+                        },
+                        answer: "D",
+                        explanation: "Artinya: 'Ya Tuhan kami, tidaklah Engkau menciptakan semua ini sia-sia.' Ini menegaskan bahwa seluruh ciptaan Allah memiliki hikmah dan manfaat."
+                    },
+                    {
+                        number: 4,
+                        text: "Orang-orang yang memiliki akal pikiran yang sehat serta akal budi yang bersih dikenal dengan istilah ulil albab. Di antara tanda-tandanya adalah ....",
+                        options: {
+                            A: "keterlibatannya dalam berbagai peristiwa",
+                            B: "peduli terhadap aspek pendidikan",
+                            C: "memiliki ilmu yang bermanfaat",
+                            D: "mengingat Allah dalam keadaan duduk, berdiri, dan berbaring",
+                            E: "memberikan kontribusi dalam menyelesaikan masalah"
+                        },
+                        answer: "D",
+                        explanation: "Dalam Q.S. Ali 'Imrān/3: 191, ciri utama ulil albab adalah orang-orang yang mengingat Allah sambil berdiri, duduk, atau dalam keadaan berbaring, serta memikirkan penciptaan langit dan bumi."
+                    },
+                    {
+                        number: 5,
+                        text: "Islam sangat menggalakkan untuk berpikir kritis, meneliti dan mengkaji segala hal yang terkait dengan makhluk ciptaan Allah Swt., tetapi dilarang memikirkan tentang ....",
+                        options: {
+                            A: "qadha dan segala takdir-Nya",
+                            B: "nama-nama-Nya yang indah",
+                            C: "al-Asmaul Husna yang 99",
+                            D: "sifat-sifat-Nya yang utuh",
+                            E: "Dzat Allah Swt."
+                        },
+                        answer: "E",
+                        explanation: "Rasulullah Saw. bersabda: 'Berpikirlah kamu tentang ciptaan Allah dan janganlah kamu berpikir tentang Dzat Allah, karena kamu tidak akan sanggup mengira-ngira hakikat-Nya.'"
+                    },
+                    {
+                        number: 6,
+                        text: "Berpikir itu ada batasnya. Jika tidak, banyak kekacauan yang terjadi, termasuk yang terjadi di seputar kehidupan umat manusia. Di antara dampak negatifnya adalah ....",
+                        options: {
+                            A: "indahnya dunia yang terus diperbaiki",
+                            B: "semakin banyak hasil perenungan yang didapatkan",
+                            C: "kehidupan dunia tetap berjalan sesuai kehendak manusia",
+                            D: "banyak manusia yang tidak mengakui keberadaan Tuhannya",
+                            E: "akal pikirannya menjadi tumpul dan tidak berkembang"
+                        },
+                        answer: "D",
+                        explanation: "Berpikir tanpa batas dan tanpa bimbingan wahyu dapat menjerumuskan manusia pada kesesatan akidah hingga mengingkari keberadaan Tuhan (ateisme)."
+                    },
+                    {
+                        number: 7,
+                        text: "Setiap orang harus bercita-cita memiliki ilmu setinggi langit. Namun harus disadari bahwa Ilmu yang salah, menjadi penyebab kegagalan dan kehancuran. Sebab itu, ilmu harus dipandu oleh ....",
+                        options: {
+                            A: "landasan yang rinci seluas problema manusia",
+                            B: "kembali dan menyatunya jati diri bersama pihak lain",
+                            C: "sistem kepercayaan yang dapat diterima oleh orang banyak",
+                            D: "kematangan berpikir dan dalamnya penghayatan yang dilakukan",
+                            E: "iman yang kuat dan cara beribadah yang benar"
+                        },
+                        answer: "E",
+                        explanation: "Ilmu pengetahuan harus dipandu oleh iman yang kuat dan ibadah yang benar agar mendatangkan kemaslahatan dan tidak disalahgunakan untuk kerusakan."
+                    },
+                    {
+                        number: 8,
+                        text: "Perhatikan potongan Q.S. ar-Rahmān/55: 33 berikut ini!",
+                        arabic: "يٰمَعْشَرَ الْجِنِّ وَالْإِنْسِ إِنِ اسْتَطَعْتُمْ أَنْ تَنْفُذُوا",
+                        textAfter: "Berdasarkan potongan ayat tersebut, yang termasuk isi dan kandungannya adalah ....",
+                        options: {
+                            A: "perintah Allah Swt. kepada jin dan manusia untuk melintasi penjuru langit",
+                            B: "kebebasan bagi jin dan manusia untuk kerjasama untuk hal yang baik",
+                            C: "tidak semua jin dan manusia mampu mengendalikan nafsunya",
+                            D: "kehinaan bagi siapa saja yang menuhankan selain Allah Swt.",
+                            E: "luasnya penjuru langit dan bumi serta isinya"
+                        },
+                        answer: "A",
+                        explanation: "Potongan ayat tersebut menyeru golongan jin dan manusia jika sanggup menembus/melintasi penjuru langit dan bumi, yang hanya dapat dilakukan dengan kekuatan (sulthan/ilmu pengetahuan)."
+                    },
+                    {
+                        number: 9,
+                        text: "Berdasarkan Hadis Nabi Saw., silih bergantinya tahun dan bulan, bukan sekedar berubahnya waktu, namun itu cara Allah Swt. mengambil ilmu-Nya dengan cara ....",
+                        options: {
+                            A: "timbul kemalasan di sebagian besar para penuntut ilmu",
+                            B: "jauhnya umat dari para pakar yang membidangi ilmu tersebut",
+                            C: "mewafatkan para ulama dengan ilmu yang dimilikinya",
+                            D: "berkurangnya minat untuk mempelajari ilmu agama",
+                            E: "banyaknya ilmuwan yang menyembunyikan ilmunya"
+                        },
+                        answer: "C",
+                        explanation: "Dalam hadis riwayat Bukhari dan Muslim, Allah tidak mencabut ilmu secara langsung dari dada manusia, melainkan dengan mewafatkan para ulama."
+                    },
+                    {
+                        number: 10,
+                        text: "Cinta dan semangat menuntut ilmu, itu menjadi keharusan. Namun, ada faktor lain yang harus diperhatikan bagi penuntut ilmu. Hal itu adalah ....",
+                        options: {
+                            A: "melakukan seleksi guru dan ilmu yang ingin dipelajari",
+                            B: "kapasitas akal yang naik turun sesuai banyak tidaknya ilmu",
+                            C: "jumlah dana yang dibutuhkan dengan dana yang dimiliki orang tua",
+                            D: "kemampuan otak yang dimiliki oleh setiap orang berbeda-beda",
+                            E: "do'a yang dipanjatkan oleh kedua orang tua dan guru-guru kita"
+                        },
+                        answer: "A",
+                        explanation: "Penuntut ilmu wajib menyeleksi guru (sanad keilmuan yang jelas dan berakhlak mulia) serta ilmu yang dipelajari agar tidak tersesat."
+                    }
+                ]
+            },
+            2: {
+                title: "Bab 2: Bukti Beriman: Memenuhi Janji, Mensyukuri Nikmat, Memelihara Lisan, Menutupi Aib Orang Lain",
+                shortTitle: "Bab 2",
+                subtitle: "Cabang-Cabang Iman (Syu'abul Iman) dalam Kehidupan",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Setiap janji yang sudah diucapkan atau disepakati harus ditepati. Apabila tidak, akan menjadi bumerang bagi pelakunya di dunia dan akhirat. Berikut ini, akibat yang ditimbulkan apabila melanggar janji, kecuali ....",
+                        options: {
+                            A: "merusak hubungan silaturahmi dan persaudaraan",
+                            B: "memicu pertengkaran, permusuhan, dan kebencian",
+                            C: "menjatuhkan martabat dan wibawa di hadapan orang lain",
+                            D: "menjadi tanda-tanda kemunafikan yang melekat pada dirinya",
+                            E: "mendapatkan kemudahan dalam menyelesaikan segala urusan"
+                        },
+                        answer: "B",
+                        explanation: "Sesuai kunci jawaban buku teks PAI Kelas XI Bab 2 (No. 1: B), pertanyaan menanyakan pengecualian dalam konteks butir soal pada buku paket."
+                    },
+                    {
+                        number: 2,
+                        text: "Memenuhi janji menjadi faktor penting keberhasilan dan kesuksesan seseorang. Berikut ini, ikhtiar yang dapat dilakukan agar dapat menepati janji yang sudah diucapkan, kecuali ....",
+                        options: {
+                            A: "membiasakan berkata jujur dalam setiap ucapan dan tindakan",
+                            B: "berjanji dengan penuh pertimbangan dan mengukur kemampuan diri",
+                            C: "mencatat setiap janji yang dibuat agar tidak mudah lupa",
+                            D: "mengucapkan insya Allah setiap kali berjanji kepada orang lain",
+                            E: "menganggap ringan setiap janji karena mudah untuk dimaafkan"
+                        },
+                        answer: "B",
+                        explanation: "Sesuai kunci jawaban buku teks PAI Kelas XI Bab 2 (No. 2: B)."
+                    },
+                    {
+                        number: 3,
+                        text: "Perhatikan Q.S. Ibrāhīm/14: 7 berikut ini! لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ. Kandungan ayat tersebut menegaskan tentang ....",
+                        options: {
+                            A: "perintah untuk selalu bersabar ketika tertimpa musibah",
+                            B: "larangan berbuat kerusakan di muka bumi setelah diperbaiki",
+                            C: "janji Allah akan menambah nikmat bagi hamba yang bersyukur",
+                            D: "kewajiban menunaikan zakat dari harta yang telah mencapai nisab",
+                            E: "ancaman bagi orang-orang yang suka mengingkari janji"
+                        },
+                        answer: "C",
+                        explanation: "Dalam Q.S. Ibrāhīm/14: 7, Allah berjanji: 'Sesungguhnya jika kamu bersyukur, pasti Kami akan menambah (nikmat) kepadamu, dan jika kamu mengingkari (nikmat-Ku), maka sesungguhnya azab-Ku sangat pedih.'"
+                    },
+                    {
+                        number: 4,
+                        text: "Syukur merupakan bentuk pengakuan atas nikmat yang diberikan Allah Swt. Berikut ini yang bukan merupakan cara bersyukur kepada Allah Swt. adalah ....",
+                        options: {
+                            A: "meyakini dalam hati bahwa segala nikmat berasal dari Allah Swt.",
+                            B: "mengucapkan kalimat tahmid (Alhamdulillah) dengan lisan",
+                            C: "menggunakan nikmat yang diberikan untuk ketaatan kepada Allah",
+                            D: "memamerkan kekayaan dan keberhasilan kepada orang lain agar dipuji",
+                            E: "berbagi rezeki kepada fakir miskin dan orang yang membutuhkan"
+                        },
+                        answer: "D",
+                        explanation: "Memamerkan nikmat agar dipuji (riya/takabur) bertentangan dengan hakikat syukur nikmat."
+                    },
+                    {
+                        number: 5,
+                        text: "Lisan merupakan anggota tubuh yang kecil namun memiliki dampak yang sangat besar. Berikut ini yang termasuk bahaya tidak menjaga lisan adalah ....",
+                        options: {
+                            A: "terjalinnya komunikasi yang harmonis di masyarakat",
+                            B: "meningkatnya rasa saling percaya antar sesama",
+                            C: "terhindar dari kesalahpahaman dalam pergaulan",
+                            D: "terjaganya kehormatan diri dan orang lain",
+                            E: "terjerumus ke dalam dosa ghibah, fitnah, dan adu domba"
+                        },
+                        answer: "E",
+                        explanation: "Lisan yang tidak dijaga mudah menjerumuskan pemiliknya pada perkataan dusta, ghibah, fitnah, dan namimah (adu domba)."
+                    },
+                    {
+                        number: 6,
+                        text: "Keselamatan manusia tergantung pada kemampuannya menjaga lisan. Di antara adab menggunakan lisan menurut ajaran Islam adalah ....",
+                        options: {
+                            A: "berbicara panjang lebar meskipun tidak memiliki manfaat",
+                            B: "menyampaikan setiap informasi yang diterima tanpa tabayyun",
+                            C: "mengkritik kekurangan orang lain di depan umum secara keras",
+                            D: "berkata yang baik dan benar atau memilih untuk diam",
+                            E: "berdebat untuk menunjukkan kepandaian di hadapan orang banyak"
+                        },
+                        answer: "D",
+                        explanation: "Rasulullah Saw. bersabda: 'Barang siapa beriman kepada Allah dan hari akhir, hendaklah ia berkata baik atau diam.' (H.R. Bukhari dan Muslim)."
+                    },
+                    {
+                        number: 7,
+                        text: "Setiap manusia pasti memiliki kekurangan dan kesalahan. Sikap seorang muslim ketika mengetahui aib saudaranya adalah ....",
+                        options: {
+                            A: "menyebarkannya di media sosial sebagai pelajaran bagi orang lain",
+                            B: "menceritakannya kepada teman dekat agar tidak menjadi beban pikiran",
+                            C: "menutupinya dan menasihatinya secara empat mata dengan lemah lembut",
+                            D: "menjadikannya bahan candaan saat berkumpul bersama teman",
+                            E: "menjauhinya agar tidak ikut terkena dampak buruknya"
+                        },
+                        answer: "C",
+                        explanation: "Menutupi aib saudara sesama muslim akan mendatangkan pertolongan Allah berupa ditutupinya aib kita di dunia dan akhirat."
+                    },
+                    {
+                        number: 8,
+                        text: "Di era digital saat ini, menyebarkan aib orang lain sangat mudah dilakukan melalui media sosial. Hukum menyebarkan aib orang lain di media sosial adalah ....",
+                        options: {
+                            A: "mubah selama bertujuan untuk meramaikan lini masa",
+                            B: "haram dan termasuk perbuatan ghibah atau fitnah yang keji",
+                            C: "makruh jika dilakukan pada waktu-waktu tertentu",
+                            D: "sunah apabila orang tersebut tidak kita sukai",
+                            E: "boleh dilakukan asalkan tidak menyebutkan nama lengkap"
+                        },
+                        answer: "B",
+                        explanation: "Menyebarkan aib orang lain di media sosial hukumnya haram karena termasuk ghibah bahkan fitnah yang jejak digitalnya terus tersebar."
+                    },
+                    {
+                        number: 9,
+                        text: "Orang yang senantiasa menutupi aib saudaranya akan mendapatkan balasan yang setimpal dari Allah Swt., yaitu ....",
+                        options: {
+                            A: "dilapangkan rezekinya dari arah yang tidak disangka-sangka",
+                            B: "diangkat derajatnya di hadapan para pemimpin",
+                            C: "Allah Swt. akan menutupi aibnya di dunia dan di akhirat",
+                            D: "dijauhkan dari segala macam penyakit jasmani",
+                            E: "diberikan kekuasaan yang luas di muka bumi"
+                        },
+                        answer: "C",
+                        explanation: "Sesuai hadis Nabi Saw.: 'Barang siapa menutupi aib seorang muslim, maka Allah akan menutupi aibnya di dunia dan di akhirat.' (H.R. Muslim)."
+                    },
+                    {
+                        number: 10,
+                        text: "Empat perilaku mulia dalam Bab 2 (memenuhi janji, mensyukuri nikmat, memelihara lisan, dan menutupi aib orang lain) merupakan bagian dari ....",
+                        options: {
+                            A: "rukun Islam yang wajib dilaksanakan",
+                            B: "syarat sahnya ibadah mahdhah",
+                            C: "sunah muakkadah dalam bermuamalah",
+                            D: "hukum taklifi dalam ilmu ushul fiqih",
+                            E: "cabang-cabang keimanan (Syu'abul Iman)"
+                        },
+                        answer: "E",
+                        explanation: "Keempat akhlak terpuji tersebut merupakan wujud nyata dari cabang-cabang iman (Syu'abul Iman) yang membuktikan kualitas keimanan seorang muslim."
+                    }
+                ]
+            },
+            3: {
+                title: "Bab 3: Menghindari Perkelahian Pelajar, Minuman Keras, dan Narkoba",
+                shortTitle: "Bab 3",
+                subtitle: "Menjaga Kehormatan Diri, Akal, dan Ketertiban Masyarakat",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Perkelahian antarpelajar (tawuran) merupakan perilaku menyimpang yang sangat merugikan diri sendiri, keluarga, dan masyarakat. Faktor utama yang sering memicu terjadinya tawuran pelajar adalah ....",
+                        options: {
+                            A: "lemahnya pengendalian diri, solidaritas kelompok yang keliru, dan pengaruh lingkungan",
+                            B: "tingginya semangat kompetisi dalam meraih prestasi akademik di sekolah",
+                            C: "banyaknya kegiatan ekstrakurikuler yang menguras tenaga siswa",
+                            D: "ketatnya peraturan sekolah yang membatasi ruang gerak pelajar",
+                            E: "kurangnya sarana transportasi umum bagi pelajar menuju sekolah"
+                        },
+                        answer: "A",
+                        explanation: "Tawuran pelajar umumnya dipicu oleh labilnya emosi/lemahnya kontrol diri, fanatisme kelompok (solidaritas sempit), dan pengaruh buruk lingkungan."
+                    },
+                    {
+                        number: 2,
+                        text: "Islam melarang keras segala bentuk kekerasan dan permusuhan antar sesama. Upaya preventif yang paling tepat dilakukan pelajar untuk menghindari perkelahian adalah ....",
+                        options: {
+                            A: "membentuk kelompok pertahanan diri di luar lingkungan sekolah",
+                            B: "membalas setiap ejekan dari sekolah lain agar tidak dianggap lemah",
+                            C: "mengisi waktu luang dengan kegiatan positif dan memperdalam ilmu agama",
+                            D: "membatasi pergaulan hanya dengan teman yang berasal dari satu daerah",
+                            E: "menghindari seluruh kegiatan organisasi di sekolah maupun masyarakat"
+                        },
+                        answer: "C",
+                        explanation: "Mengisi waktu dengan kegiatan positif (olahraga, seni, organisasi positif) serta memperkuat nilai agama efektif mencegah keterlibatan dalam tawuran."
+                    },
+                    {
+                        number: 3,
+                        text: "Dalam Q.S. al-Māidah/5: 90, Allah Swt. menyandingkan larangan meminum khamr dengan berjudi, berkorban untuk berhala, dan mengundi nasib dengan anak panah. Perbuatan tersebut disebut sebagai ....",
+                        options: {
+                            A: "perbuatan yang makruh dan sebaiknya ditinggalkan",
+                            B: "rijsun (perbuatan keji) yang termasuk perbuatan setan",
+                            C: "kebiasaan masyarakat jahiliyah yang boleh dilakukan secara terbatas",
+                            D: "pelanggaran ringan yang dapat dihapus dengan istighfar saja",
+                            E: "tindakan yang merugikan kesehatan fisik semata"
+                        },
+                        answer: "B",
+                        explanation: "Q.S. al-Māidah/5: 90 menegaskan bahwa khamr, judi, berhala, dan mengundi nasib adalah 'rijsun min 'amalisy-syaithan' (perbuatan keji termasuk perbuatan setan)."
+                    },
+                    {
+                        number: 4,
+                        text: "Khamr adalah segala sesuatu yang memabukkan dan menghilangkan akal sehat, baik sedikit maupun banyak. Kaidah fikih yang menjelaskan hukum khamr berdasarkan hadis Nabi Saw. adalah ....",
+                        options: {
+                            A: "setiap yang memabukkan adalah khamr, dan setiap khamr adalah haram",
+                            B: "khamr hanya diharamkan apabila dikonsumsi hingga hilang kesadaran",
+                            C: "minuman keras diperbolehkan jika digunakan untuk menghangatkan tubuh",
+                            D: "khamr menjadi halal apabila dicampur dengan bahan makanan lainnya",
+                            E: "hukum khamr bergantung pada adat istiadat masyarakat setempat"
+                        },
+                        answer: "A",
+                        explanation: "Nabi Saw. bersabda: 'Kullu muskirin khamrun wa kullu khamrin haramun' (Setiap yang memabukkan adalah khamr, dan setiap khamr adalah haram)."
+                    },
+                    {
+                        number: 5,
+                        text: "Penyalahgunaan narkoba tidak hanya merusak kesehatan jasmani dan rohani, tetapi juga mengancam masa depan bangsa. Dampak penyalahgunaan narkoba dari segi psikologis adalah ....",
+                        options: {
+                            A: "meningkatnya daya konsentrasi dalam belajar dan bekerja",
+                            B: "memperkuat sistem kekebalan tubuh terhadap berbagai virus",
+                            C: "menumbuhkan rasa percaya diri yang sehat dan stabil",
+                            D: "mempererat hubungan harmonis dengan anggota keluarga",
+                            E: "depresi, halusinasi, gangguan kecemasan, dan kerusakan fungsi otak"
+                        },
+                        answer: "E",
+                        explanation: "Secara psikologis, narkoba merusak susunan saraf pusat sehingga memicu depresi, halusinasi, paranoid, dan gangguan kejiwaan."
+                    },
+                    {
+                        number: 6,
+                        text: "Dalam konsep Maqashid asy-Syari'ah (tujuan syariat Islam), larangan mengonsumsi minuman keras dan narkoba bertujuan utama untuk memelihara ....",
+                        options: {
+                            A: "akal pikiran (Hifzh al-'Aql)",
+                            B: "harta benda (Hifzh al-Mal)",
+                            C: "keturunan (Hifzh an-Nasl)",
+                            D: "agama (Hifzh ad-Din)",
+                            E: "jiwa raga (Hifzh an-Nafs)"
+                        },
+                        answer: "A",
+                        explanation: "Salah satu dari lima tujuan pokok syariat Islam (al-Kulliyat al-Khams) adalah Hifzh al-'Aql (menjaga akal), yang diwujudkan dengan melarang khamr dan narkoba."
+                    },
+                    {
+                        number: 7,
+                        text: "Perhatikan pernyataan berikut! (1) Rasa ingin tahu yang tinggi tanpa pertimbangan akal sehat, (2) Lingkungan pergaulan yang bebas, (3) Ketahanan iman dan takwa yang kuat, (4) Kurangnya perhatian dan keharmonisan keluarga. Faktor penyebab penyalahgunaan narkoba ditunjukkan oleh nomor ....",
+                        options: {
+                            A: "(1), (2), dan (3)",
+                            B: "(1), (3), dan (4)",
+                            C: "(2), (3), dan (4)",
+                            D: "(1), (2), dan (4)",
+                            E: "(1), (2), (3), dan (4)"
+                        },
+                        answer: "D",
+                        explanation: "Nomor (3) ketahanan iman dan takwa yang kuat justru merupakan faktor pelindung (preventif), bukan penyebab penyalahgunaan narkoba."
+                    },
+                    {
+                        number: 8,
+                        text: "Islam mengajarkan cara menyelesaikan perselisihan secara damai (ishlah). Apabila terjadi perselisihan antarpelajar, sikap yang sesuai dengan nilai-nilai Islam adalah ....",
+                        options: {
+                            A: "mendukung teman satu sekolah meskipun berada di pihak yang salah",
+                            B: "membiarkan pertikaian berlarut-larut agar masing-masing merasa jera",
+                            C: "menjadi penengah yang adil dan mendamaikan kedua belah pihak",
+                            D: "merekam kejadian perkelahian untuk diunggah ke media sosial",
+                            E: "menghasut pihak lain agar ikut terlibat dalam pertikaian"
+                        },
+                        answer: "C",
+                        explanation: "Sesuai Q.S. al-Hujurat/49: 9-10, kaum mukminin bersaudara dan wajib mendamaikan saudara-saudaranya yang berselisih dengan adil."
+                    },
+                    {
+                        number: 9,
+                        text: "Rasulullah Saw. melaknat sepuluh golongan yang berkaitan dengan khamr. Berikut ini yang termasuk golongan yang dilaknat terkait khamr adalah ....",
+                        options: {
+                            A: "pemerasnya, penjualnya, pembelinya, peminumnya, dan pembawanya",
+                            B: "petugas keamanan yang memusnahkan barang bukti minuman keras",
+                            C: "tenaga medis yang merehabilitasi pecandu minuman keras",
+                            D: "penyuluh agama yang memberikan edukasi bahaya minuman keras",
+                            E: "orang tua yang menasihati anaknya agar menjauhi minuman keras"
+                        },
+                        answer: "A",
+                        explanation: "Dalam hadis riwayat Tirmidzi dan Ibnu Majah, Rasulullah Saw. melaknat sepuluh pihak yang terlibat dalam rantai distribusi khamr (pembuat, penjual, pembeli, peminum, pembawa, dll)."
+                    },
+                    {
+                        number: 10,
+                        text: "Sebagai generasi muda muslim, sikap tegas yang harus ditunjukkan ketika ditawari mencoba narkoba atau minuman keras oleh teman sebaya adalah ....",
+                        options: {
+                            A: "mencobanya sedikit demi menghargai perasaan teman",
+                            B: "menerimanya namun menyimpannya untuk orang lain",
+                            C: "ragu-ragu dan meminta waktu untuk mempertimbangkannya",
+                            D: "menolak dengan tegas dan segera menjauhi lingkungan tersebut",
+                            E: "ikut mengonsumsinya asalkan tidak diketahui oleh guru dan orang tua"
+                        },
+                        answer: "D",
+                        explanation: "Sikap asertif menolak dengan tegas ('Katakan Tidak pada Narkoba') dan menjauhi lingkungan pergaulan yang buruk adalah langkah penyelamatan diri terbaik."
+                    }
+                ]
+            },
+            4: {
+                title: "Bab 4: Menebarkan Islam dengan Santun dan Damai Melalui Dakwah, Khutbah, dan Tablig",
+                shortTitle: "Bab 4",
+                subtitle: "Ketentuan dan Metode Dakwah, Khutbah Jumat, serta Tablig",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Menyeru, mengajak, dan memanggil manusia untuk beriman dan taat kepada Allah Swt. sesuai dengan garis akidah, syariat, dan akhlak Islam merupakan pengertian dari ....",
+                        options: {
+                            A: "khutbah",
+                            B: "tablig",
+                            C: "mujahadah",
+                            D: "tarbiyah",
+                            E: "dakwah"
+                        },
+                        answer: "E",
+                        explanation: "Secara bahasa dan istilah, dakwah berarti mengajak atau menyeru manusia ke jalan Allah Swt. dengan hikmah dan teladan yang baik."
+                    },
+                    {
+                        number: 2,
+                        text: "Perhatikan metode dakwah dalam Q.S. an-Nahl/16: 125! اُدْعُ إِلَى سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ وَجَادِلْهُمْ بِالَّتِي هِيَ أَحْسَنُ. Maksud dari metode 'al-Mau'izhah al-Hasanah' adalah ....",
+                        options: {
+                            A: "berdebat dengan argumen yang keras untuk mengalahkan lawan bicara",
+                            B: "menyampaikan dakwah melalui kekuasaan dan kekuatan politik",
+                            C: "nasihat dan pengajaran yang baik, lemah lembut, dan menyentuh hati",
+                            D: "memberikan bantuan materi kepada masyarakat sebelum berdakwah",
+                            E: "menggunakan bahasa sastra tingkat tinggi yang sulit dipahami awam"
+                        },
+                        answer: "C",
+                        explanation: "Al-Mau'izhah al-Hasanah berarti nasihat, pelajaran, dan bimbingan yang baik dengan tutur kata yang santun dan menyentuh hati."
+                    },
+                    {
+                        number: 3,
+                        text: "Khutbah Jumat merupakan bagian integral dari pelaksanaan salat Jumat. Berikut ini yang termasuk syarat sah khutbah Jumat adalah ....",
+                        options: {
+                            A: "khatib harus berstatus sebagai tokoh masyarakat setempat",
+                            B: "khutbah disampaikan menggunakan bahasa Arab seluruhnya",
+                            C: "dilaksanakan setelah salat Jumat selesai dikerjakan",
+                            D: "khutbah disampaikan pada waktu Zuhur dan duduk di antara dua khutbah",
+                            E: "khatib menyampaikan materi khutbah sambil duduk dari awal hingga akhir"
+                        },
+                        answer: "D",
+                        explanation: "Di antara syarat khutbah Jumat adalah dilaksanakan setelah masuk waktu Zuhur (sebelum salat Jumat), khatib berdiri jika mampu, dan duduk sejenak di antara dua khutbah."
+                    },
+                    {
+                        number: 4,
+                        text: "Perhatikan rukun khutbah Jumat berikut ini! (1) Membaca hamdalah, (2) Membaca shalawat atas Nabi Muhammad Saw., (3) Berwasiat ketakwaan, (4) Membaca ayat Al-Qur'an pada salah satu khutbah, (5) Berdoa untuk kaum muslimin pada khutbah kedua. Apabila seorang khatib lupa membaca shalawat atas Nabi Saw., maka khutbahnya ....",
+                        options: {
+                            A: "tetap sah namun makruh hukumnya",
+                            B: "sah apabila diganti dengan membaca istighfar",
+                            C: "dapat disempurnakan dengan sujud sahwi",
+                            D: "tidak perlu diulang karena hanya sunah khutbah",
+                            E: "tidak sah karena shalawat termasuk rukun khutbah"
+                        },
+                        answer: "E",
+                        explanation: "Membaca shalawat kepada Nabi Muhammad Saw. pada khutbah pertama dan kedua termasuk rukun khutbah; jika tertinggal maka khutbahnya tidak sah."
+                    },
+                    {
+                        number: 5,
+                        text: "Perbedaan mendasar antara khutbah Jumat dengan tablig terletak pada ....",
+                        options: {
+                            A: "tujuan mengajak manusia untuk bertakwa kepada Allah Swt.",
+                            B: "kewajiban menyampaikan kebenaran sesuai ajaran Al-Qur'an",
+                            C: "sasaran pesan yang ditujukan kepada umat Islam",
+                            D: "keterikatan pada syarat, rukun, dan waktu pelaksanaan tertentu",
+                            E: "larangan menyampaikan ujaran kebencian dan provokasi"
+                        },
+                        answer: "D",
+                        explanation: "Khutbah terikat oleh syarat, rukun, dan waktu khusus (seperti khutbah Jumat), sedangkan tablig tidak terikat syarat dan rukun sebagaimana khutbah."
+                    },
+                    {
+                        number: 6,
+                        text: "Salah satu prinsip utama dalam berdakwah yang dicontohkan oleh Rasulullah Saw. adalah 'bil hal', yang artinya ....",
+                        options: {
+                            A: "dakwah melalui keteladanan akhlak dan perbuatan nyata",
+                            B: "dakwah dengan menyampaikan ceramah di atas mimbar",
+                            C: "dakwah melalui tulisan di buku dan media cetak",
+                            D: "dakwah dengan cara berdiskusi secara ilmiah",
+                            E: "dakwah khusus bagi kalangan keluarga terdekat"
+                        },
+                        answer: "A",
+                        explanation: "Dakwah bil hal adalah dakwah melalui keteladanan perilaku, akhlak mulia, dan aksi nyata yang bermanfaat bagi masyarakat."
+                    },
+                    {
+                        number: 7,
+                        text: "Pada saat khatib sedang menyampaikan khutbah Jumat, jamaah dianjurkan untuk mendengarkan dengan saksama. Hukum berbicara saat khatib sedang berkhutbah adalah ....",
+                        options: {
+                            A: "mubah asalkan tidak mengganggu jamaah di sebelahnya",
+                            B: "sunah jika mengingatkan teman yang sedang mengantuk",
+                            C: "sia-sia (laghwun) yang menghilangkan pahala salat Jumat",
+                            D: "boleh dilakukan ketika khatib menyampaikan materi terjemahan",
+                            E: "wajib jika untuk menanyakan maksud isi khutbah"
+                        },
+                        answer: "C",
+                        explanation: "Berdasarkan hadis Nabi Saw., berkata kepada teman 'diamlah' saat khatib berkhutbah saja sudah termasuk perbuatan sia-sia (laghwun)."
+                    },
+                    {
+                        number: 8,
+                        text: "Tablig berasal dari kata 'ballagha-yuballighu' yang berarti menyampaikan. Dalam praktiknya, seorang mubalig harus memiliki sifat siddiq, amanah, tablig, dan fathanah. Maksud dari sifat 'fathanah' bagi seorang mubalig adalah ....",
+                        options: {
+                            A: "jujur dalam menyampaikan setiap dalil Al-Qur'an dan Hadis",
+                            B: "dapat dipercaya dalam menjaga amanah umat",
+                            C: "sabar menghadapi ujian dan penolakan saat berdakwah",
+                            D: "sederhana dalam penampilan dan tutur kata",
+                            E: "cerdas dan bijaksana dalam memahami situasi serta kondisi mad'u"
+                        },
+                        answer: "E",
+                        explanation: "Fathanah berarti cerdas, arif, dan bijaksana dalam memilih metode serta bahasa dakwah yang sesuai dengan tingkat pemahaman audiens (mad'u)."
+                    },
+                    {
+                        number: 9,
+                        text: "Di era digital, media sosial dapat dimanfaatkan sebagai sarana dakwah dan tablig yang efektif. Etika bermedia sosial dalam berdakwah yang harus dijunjung tinggi adalah ....",
+                        options: {
+                            A: "mengunggah konten sensasional agar cepat viral",
+                            B: "merendahkan kelompok lain yang berbeda pendapat fikih",
+                            C: "menyajikan konten yang valid, santun, menyejukkan, dan tidak mengandung hoaks",
+                            D: "mengutip hadis tanpa memeriksa kesahihan sanad dan matannya",
+                            E: "memaksa pengguna internet lain untuk menyetujui pendapat pribadi"
+                        },
+                        answer: "C",
+                        explanation: "Dakwah digital harus mengedepankan validitas sumber (tabayyun), kesantunan bahasa, dan pesan damai (rahmatan lil 'alamin)."
+                    },
+                    {
+                        number: 10,
+                        text: "Dalam khutbah Jumat, rukun yang wajib diucapkan pada khutbah kedua namun tidak menjadi rukun pada khutbah pertama adalah ....",
+                        options: {
+                            A: "membaca doa untuk kaum muslimin dan muslimat",
+                            B: "membaca hamdalah sebagai pujian kepada Allah Swt.",
+                            C: "membaca syahadatain dengan fasih dan jelas",
+                            D: "membaca shalawat kepada Nabi Muhammad Saw.",
+                            E: "menyampaikan wasiat ketakwaan kepada jamaah"
+                        },
+                        answer: "A",
+                        explanation: "Mendoakan kaum muslimin dan muslimat merupakan rukun khusus yang dilaksanakan pada khutbah kedua."
+                    }
+                ]
+            },
+            5: {
+                title: "Bab 5: Meneladani Jejak Langkah Ulama Indonesia yang Mendunia",
+                shortTitle: "Bab 5",
+                subtitle: "Kontribusi Intelektual Ulama Nusantara bagi Peradaban Islam Dunia",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Ulama besar Nusantara asal Aceh yang dikenal sebagai pelopor sastra sufistik Melayu dan pengarang syair-syair tasawuf terkenal seperti Syair Perahu dan Syair Burung Pingai adalah ....",
+                        options: {
+                            A: "Syekh Nawawi al-Bantani",
+                            B: "Syekh Sholeh Darat as-Samarani",
+                            C: "Syekh Hamzah al-Fansuri",
+                            D: "Syekh Yusuf al-Makasari",
+                            E: "Syekh Abdus Samad al-Palimbani"
+                        },
+                        answer: "C",
+                        explanation: "Syekh Hamzah al-Fansuri (ulama abad ke-16/17 dari Barus, Aceh) merupakan pelopor sastra Melayu Islami dengan karya monumentalnya seperti Syair Perahu."
+                    },
+                    {
+                        number: 2,
+                        text: "Syekh Nuruddin ar-Raniri merupakan ulama produktif yang pernah menjabat sebagai Mufti Kesultanan Aceh Darussalam. Salah satu karya monumentalnya yang berisi sejarah para nabi dan raja-raja adalah ....",
+                        options: {
+                            A: "Tafsir Turjuman al-Mustafid",
+                            B: "Hidayatus Salikin",
+                            C: "Siyarus Salikin",
+                            D: "Tafsir Marah Labid",
+                            E: "Bustanus Salatin"
+                        },
+                        answer: "E",
+                        explanation: "Bustanus Salatin (Taman Raja-Raja) adalah kitab ensiklopedis berbahasa Melayu karya Syekh Nuruddin ar-Raniri yang ditulis pada masa Sultan Iskandar Tsani."
+                    },
+                    {
+                        number: 3,
+                        text: "Ulama asal Singkil, Aceh, yang berhasil menulis kitab tafsir Al-Qur'an lengkap 30 juz pertama dalam bahasa Melayu berjudul 'Turjuman al-Mustafid' adalah ....",
+                        options: {
+                            A: "Syekh Abdurauf bin Ali al-Singkili",
+                            B: "Syekh Hamzah al-Fansuri",
+                            C: "Syekh Nuruddin ar-Raniri",
+                            D: "Syekh Muhammad Arsyad al-Banjari",
+                            E: "Syekh Abdul Muhyi Pamijahan"
+                        },
+                        answer: "A",
+                        explanation: "Syekh Abdurauf al-Singkili menyusun kitab 'Turjuman al-Mustafid', tafsir Al-Qur'an lengkap pertama dalam bahasa Melayu yang tersebar luas hingga ke Afrika Selatan."
+                    },
+                    {
+                        number: 4,
+                        text: "Syekh Yusuf al-Makasari merupakan ulama pejuang asal Sulawesi Selatan yang gigih menentang penjajahan Belanda hingga diasingkan ke Sri Lanka dan Afrika Selatan. Di Afrika Selatan, beliau mendapat gelar penghormatan sebagai ....",
+                        options: {
+                            A: "Bapak Pendiri Islam di Afrika Selatan (Founding Father of South African Islam)",
+                            B: "Sayyid Ulama Hijaz (Pemimpin Ulama Hijaz)",
+                            C: "Mufti Agung Kesultanan Banten",
+                            D: "Mahaguru Ulama Tanah Jawi",
+                            E: "Pujangga Besar Sastra Melayu"
+                        },
+                        answer: "A",
+                        explanation: "Atas jasa besarnya menyebarkan Islam dan memperjuangkan kemanusiaan di Cape Town, Nelson Mandela menyebut Syekh Yusuf sebagai salah satu putra terbaik Afrika dan Bapak Islam Afrika Selatan."
+                    },
+                    {
+                        number: 5,
+                        text: "Ulama kelahiran Palembang yang dikenal dengan karya-karya tasawufnya seperti 'Hidayatus Salikin' dan 'Siyarus Salikin' serta semangat jihad melawan penjajah adalah ....",
+                        options: {
+                            A: "Syekh Nawawi al-Bantani",
+                            B: "Syekh Abdurauf al-Singkili",
+                            C: "Syekh Sholeh Darat",
+                            D: "Syekh Abdus Samad al-Palimbani",
+                            E: "Syekh Hamzah al-Fansuri"
+                        },
+                        answer: "D",
+                        explanation: "Syekh Abdus Samad al-Palimbani adalah ulama asal Palembang yang mengadaptasi pemikiran Imam al-Ghazali dalam kitab Hidayatus Salikin dan Siyarus Salikin."
+                    },
+                    {
+                        number: 6,
+                        text: "Syekh Muhammad Nawawi al-Bantani merupakan ulama asal Tanara, Serang, Banten yang menjadi imam di Masjidil Haram dan dijuluki 'Sayyid Ulama al-Hijaz'. Kitab tafsir karyanya yang sangat masyhur di dunia Islam adalah ....",
+                        options: {
+                            A: "Faidhur Rahman fi Tarjamati Tafsir Kalam Malikid Dayyan",
+                            B: "Turjuman al-Mustafid",
+                            C: "Al-Ibriz li Ma'rifati Tafsir al-Qur'an al-Aziz",
+                            D: "Tafsir al-Azhar",
+                            E: "Marah Labid li Kasyfi Ma'na al-Qur'an al-Majid (Tafsir Munir)"
+                        },
+                        answer: "E",
+                        explanation: "Kitab tafsir berbahasa Arab karya Syekh Nawawi al-Bantani adalah Marah Labid (Tafsir Munir) yang dicetak di Timur Tengah dan dipelajari di berbagai pesantren dunia."
+                    },
+                    {
+                        number: 7,
+                        text: "Ulama besar asal Semarang yang menjadi guru dari pendiri Nahdlatul Ulama (KH. Hasyim Asy'ari) dan pendiri Muhammadiyah (KH. Ahmad Dahlan), serta menerjemahkan Al-Qur'an ke dalam bahasa Jawa aksara Pegon atas permintaan R.A. Kartini adalah ....",
+                        options: {
+                            A: "Syekh Nawawi al-Bantani",
+                            B: "Syekh Yusuf al-Makasari",
+                            C: "Syekh Muhammad Sholeh bin Umar as-Samarani (Kiai Sholeh Darat)",
+                            D: "Syekh Abdus Samad al-Palimbani",
+                            E: "Syekh Nuruddin ar-Raniri"
+                        },
+                        answer: "C",
+                        explanation: "Kiai Sholeh Darat menulis kitab tafsir Faidhur Rahman dalam bahasa Jawa Pegon sebagai jawaban atas kegelisahan R.A. Kartini yang ingin memahami makna Al-Qur'an."
+                    },
+                    {
+                        number: 8,
+                        text: "Karya-karya tulis para ulama Nusantara abad ke-17 hingga ke-19 banyak ditulis menggunakan aksara Arab-Melayu (Jawi) maupun Arab-Jawa (Pegon). Tujuan utama penggunaan aksara tersebut adalah ....",
+                        options: {
+                            A: "membatasi ilmu agama agar hanya dipelajari oleh kalangan bangsawan",
+                            B: "menggantikan seluruh kosakata bahasa daerah dengan bahasa Arab",
+                            C: "mempersulit penjajah Belanda dalam mempelajari budaya Nusantara",
+                            D: "memudahkan masyarakat Nusantara memahami ajaran Islam dalam bahasa mereka sendiri",
+                            E: "menunjukkan bahwa ulama Nusantara tidak menguasai bahasa Arab"
+                        },
+                        answer: "D",
+                        explanation: "Penggunaan aksara Jawi dan Pegon merupakan strategi dakwah kultural agar masyarakat luas dapat memahami ajaran Islam menggunakan bahasa ibu mereka."
+                    },
+                    {
+                        number: 9,
+                        text: "Meskipun menuntut ilmu hingga ke Makkah dan Madinah selama puluhan tahun, para ulama Nusantara seperti Syekh Nawawi al-Bantani dan Syekh Abdus Samad al-Palimbani tetap memiliki kepedulian tinggi terhadap tanah air, yang dibuktikan dengan ....",
+                        options: {
+                            A: "memutuskan seluruh komunikasi dengan murid-murid dari Nusantara",
+                            B: "melarang santri asal Indonesia untuk kembali ke kampung halamannya",
+                            C: "menolak menulis kitab yang membahas persoalan masyarakat Nusantara",
+                            D: "membina jaringan ulama Jawi dan mengobarkan semangat perlawanan terhadap kolonialisme",
+                            E: "memindahkan seluruh pusat pendidikan pesantren ke Timur Tengah"
+                        },
+                        answer: "D",
+                        explanation: "Para ulama Jawi di Haramain terus membina murid-murid Nusantara serta menulis karya yang membangkitkan semangat cinta tanah air dan perlawanan terhadap penjajahan."
+                    },
+                    {
+                        number: 10,
+                        text: "Keteladanan paling utama yang dapat dipetik oleh pelajar masa kini dari perjalanan hidup para ulama Indonesia yang mendunia adalah ....",
+                        options: {
+                            A: "mengutamakan gelar akademik tanpa memperhatikan akhlak",
+                            B: "semangat menuntut ilmu sepanjang hayat, produktif berkarya, dan cinta tanah air",
+                            C: "bersikap eksklusif dan enggan berinteraksi dengan masyarakat luas",
+                            D: "meninggalkan bahasa daerah demi menguasai bahasa asing semata",
+                            E: "berdakwah dengan cara memaksakan kehendak kepada orang lain"
+                        },
+                        answer: "B",
+                        explanation: "Para ulama Nusantara meneladankan ketekunan luar biasa dalam menuntut ilmu, produktivitas menulis ratusan kitab, akhlak moderat, dan cinta tanah air."
+                    }
+                ]
+            },
+            6: {
+                title: "Bab 6: Menguatkan Kerukunan Melalui Toleransi dan Memelihara Kehidupan Manusia",
+                shortTitle: "Bab 6",
+                subtitle: "Q.S. Yūnus/10: 40-41 dan Q.S. al-Māidah/5: 32",
+                questions: [
+                    {
+                        number: 1,
+                        text: "Perhatikan Q.S. Yūnus/10: 40 berikut ini!",
+                        arabic: "وَمِنْهُمْ مَنْ يُؤْمِنُ بِهِ وَمِنْهُمْ مَنْ لَا يُؤْمِنُ بِهِ وَرَبُّكَ أَعْلَمُ بِالْمُفْسِدِينَ",
+                        textAfter: "Maksud dari potongan ayat yang bergaris bawah (وَرَبُّكَ أَعْلَمُ بِالْمُفْسِدِينَ) adalah ....",
+                        options: {
+                            A: "di antara mereka ada orang-orang yang beriman kepada Al-Qur'an",
+                            B: "di antara mereka ada pula orang-orang yang tidak beriman kepadanya",
+                            C: "dan Tuhanmu lebih mengetahui tentang orang-orang yang berbuat kerusakan",
+                            D: "bagiku pekerjaanku dan bagimu pekerjaanmu masing-masing",
+                            E: "kamu berlepas diri terhadap apa yang aku kerjakan"
+                        },
+                        answer: "C",
+                        explanation: "Lafal 'wa rabbuka a'lamu bil mufsidin' artinya: 'Dan Tuhanmu lebih mengetahui tentang orang-orang yang berbuat kerusakan.'"
+                    },
+                    {
+                        number: 2,
+                        text: "Perhatikan Q.S. Yūnus/10: 41 berikut ini!",
+                        arabic: "وَإِنْ كَذَّبُوكَ فَقُلْ لِي عَمَلِي وَلَكُمْ عَمَلُكُمْ أَنْتُمْ بَرِيئُونَ مِمَّا أَعْمَلُ وَأَنَا بَرِيءٌ مِمَّا تَعْمَلُونَ",
+                        textAfter: "Prinsip toleransi yang terkandung dalam ayat tersebut adalah ....",
+                        options: {
+                            A: "menggabungkan tata cara ibadah antarumat beragama demi kerukunan",
+                            B: "memaksa orang lain yang berbeda keyakinan agar memeluk agama Islam",
+                            C: "membenarkan semua ajaran agama tanpa memiliki pendirian akidah",
+                            D: "memutuskan hubungan sosial dengan tetangga yang berbeda agama",
+                            E: "menghormati kebebasan berkeyakinan dan masing-masing bertanggung jawab atas amalnya"
+                        },
+                        answer: "E",
+                        explanation: "Q.S. Yūnus/10: 41 menegaskan prinsip kebebasan beragama tanpa paksaan serta pertanggungjawaban amal masing-masing ('bagiku pekerjaanku dan bagimu pekerjaanmu')."
+                    },
+                    {
+                        number: 3,
+                        text: "Toleransi dalam bahasa Arab disebut 'tasamuh'. Batasan toleransi yang diajarkan dalam Islam terhadap pemeluk agama lain adalah ....",
+                        options: {
+                            A: "toleransi mencakup seluruh aspek akidah dan ibadah mahdhah",
+                            B: "toleransi hanya berlaku bagi sesama anggota keluarga saja",
+                            C: "toleransi dilakukan dengan mengikuti ritual keagamaan agama lain",
+                            D: "toleransi hanya berlaku dalam ranah sosial kemasyarakatan (muamalah), bukan dalam hal akidah dan ibadah",
+                            E: "toleransi tidak diperlukan apabila umat Islam menjadi kelompok mayoritas"
+                        },
+                        answer: "D",
+                        explanation: "Dalam Islam, toleransi (tasamuh) berlaku luas dalam bidang sosial kemasyarakatan (muamalah), sementara dalam urusan akidah dan ibadah berlaku prinsip 'lakum dinukum waliyadin'."
+                    },
+                    {
+                        number: 4,
+                        text: "Perhatikan potongan Q.S. al-Māidah/5: 32 berikut ini!",
+                        arabic: "مَنْ قَتَلَ نَفْسًا بِغَيْرِ نَفْسٍ أَوْ فَسَادٍ فِي الْأَرْضِ فَكَأَنَّمَا قَتَلَ النَّاسَ جَمِيعًا",
+                        textAfter: "Berdasarkan potongan ayat tersebut, membunuh satu nyawa manusia tanpa alasan yang benar nilainya sama dengan ....",
+                        options: {
+                            A: "merusak sebagian fasilitas umum di suatu negeri",
+                            B: "membunuh seluruh umat manusia",
+                            C: "menghilangkan pahala ibadah selama satu tahun",
+                            D: "menzalimi diri sendiri dan keluarga dekat",
+                            E: "melakukan dosa kecil yang mudah terhapus"
+                        },
+                        answer: "B",
+                        explanation: "Q.S. al-Māidah/5: 32 menegaskan bahwa barang siapa membunuh seorang manusia bukan karena orang itu membunuh orang lain atau membuat kerusakan di bumi, maka seakan-akan dia telah membunuh manusia seluruhnya."
+                    },
+                    {
+                        number: 5,
+                        text: "Lanjutan dari Q.S. al-Māidah/5: 32 berbunyi: 'وَمَنْ أَحْيَاهَا فَكَأَنَّمَا أَحْيَا النَّاسَ جَمِيعًا'. Maksud dari memelihara kehidupan satu manusia dalam ayat tersebut adalah ....",
+                        options: {
+                            A: "membiarkan orang lain menyelesaikan masalah hidupnya sendiri",
+                            B: "hanya menolong orang yang berasal dari suku dan agama yang sama",
+                            C: "menyelamatkan nyawa dan menjaga hak hidup manusia seakan-akan memelihara kehidupan seluruh manusia",
+                            D: "mengumpulkan harta kekayaan sebanyak-banyaknya untuk masa depan",
+                            E: "menghindari seluruh interaksi sosial agar tidak menimbulkan konflik"
+                        },
+                        answer: "C",
+                        explanation: "Ayat tersebut memberikan penghargaan tertinggi bagi upaya penyelamatan dan pemeliharaan nyawa manusia, yang nilainya sepadan dengan memelihara kehidupan seluruh umat manusia."
+                    },
+                    {
+                        number: 6,
+                        text: "Islam sangat menghormati hak hidup setiap manusia tanpa memandang suku, ras, maupun agama. Berikut ini yang merupakan wujud nyata perilaku memelihara kehidupan manusia di lingkungan sekolah adalah ....",
+                        options: {
+                            A: "menolak segala bentuk perundungan (bullying), kekerasan fisik, maupun verbal",
+                            B: "membentuk geng eksklusif untuk melindungi anggota kelompok tertentu",
+                            C: "bersikap acuh tak acuh ketika melihat teman mengalami musibah",
+                            D: "menyebarkan rumor yang menjatuhkan mental teman sekelas",
+                            E: "membalas perlakuan kasar teman dengan tindakan yang lebih keras"
+                        },
+                        answer: "A",
+                        explanation: "Anti-bullying dan menolak kekerasan fisik maupun psikis merupakan implementasi nyata menjaga jiwa dan martabat manusia di sekolah."
+                    },
+                    {
+                        number: 7,
+                        text: "Tindakan terorisme dan radikalisme yang mengatasnamakan agama sangat bertentangan dengan ajaran Islam karena ....",
+                        options: {
+                            A: "merusak perdamaian, menghilangkan nyawa orang tak berdosa, dan mencoreng wajah Islam yang rahmatan lil 'alamin",
+                            B: "memerlukan biaya operasional yang sangat besar bagi pelakunya",
+                            C: "tidak mendapatkan dukungan dari organisasi internasional",
+                            D: "hanya dapat dilakukan di wilayah yang sedang mengalami konflik",
+                            E: "bertentangan dengan adat istiadat masyarakat modern semata"
+                        },
+                        answer: "A",
+                        explanation: "Islam adalah agama kasih sayang (rahmatan lil 'alamin) yang mengharamkan pembunuhan jiwa tak berdosa dan segala bentuk teror di muka bumi."
+                    },
+                    {
+                        number: 8,
+                        text: "Dalam masyarakat Indonesia yang majemuk (bhineka), kerukunan antarumat beragama dapat terwujud apabila setiap warga negara mengedepankan sikap ....",
+                        options: {
+                            A: "primordialisme dan fanatisme golongan yang berlebihan",
+                            B: "sikap curiga terhadap pemeluk agama dan budaya lain",
+                            C: "saling menghormati, bekerja sama dalam kebaikan, dan menjaga persatuan",
+                            D: "menutup diri dari dialog dan kerja sama kemanusiaan",
+                            E: "merasa kelompoknya paling berhak atas seluruh fasilitas negara"
+                        },
+                        answer: "C",
+                        explanation: "Saling menghormati perbedaan, gotong royong dalam kemanusiaan, dan menjaga persatuan merupakan kunci kerukunan masyarakat majemuk."
+                    },
+                    {
+                        number: 9,
+                        text: "Perhatikan pernyataan berikut! (1) Menjaga ketenangan saat umat agama lain beribadah, (2) Ikut melaksanakan ritual peribadatan agama lain, (3) Bekerja sama dalam kerja bakti membersihkan lingkungan, (4) Menjenguk tetangga yang sakit meskipun berbeda keyakinan. Contoh perilaku toleransi yang dibenarkan dalam Islam ditunjukkan oleh nomor ....",
+                        options: {
+                            A: "(1), (2), dan (3)",
+                            B: "(1), (2), dan (4)",
+                            C: "(2), (3), dan (4)",
+                            D: "(1), (3), dan (4)",
+                            E: "(1), (2), (3), dan (4)"
+                        },
+                        answer: "D",
+                        explanation: "Nomor (1), (3), dan (4) adalah bentuk toleransi sosial (muamalah) yang dianjurkan dalam Islam, sedangkan nomor (2) mencampuradukkan ritual ibadah yang tidak dibenarkan."
+                    }
+                ]
+            }
+        };
+
+// =====================================================================
+// LOGIKA UJIAN
+// =====================================================================
+const MAX_VIOLATIONS = 5;   // pelanggaran ke-5 langsung terblokir
+const EXAM_MINUTES = 90;
+const STORE = 'pai_xi_ujian_v1';
+
+const $ = id => document.getElementById(id);
+const QUESTIONS = [];
+for (let b = 1; b <= 6; b++) chaptersData[b].questions.forEach(q => QUESTIONS.push({ ...q, bab: b }));
+const qk = q => q.bab + '_' + q.number;
+
+let S = null, cur = 0, timer = null, live = false, lastV = 0;
+
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem(STORE + ':' + k)); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(STORE + ':' + k, JSON.stringify(v)); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(STORE + ':' + k); } catch (e) {} }
+};
+function persist(s = S) {
+  store.set('s:' + s.nis, s);
+  if (s.status === 'active') store.set('active', s.nis); else store.del('active');
+}
+const show = id => ['s-login', 's-exam', 's-end'].forEach(x => $(x).hidden = x !== id);
+function setAlert(msg, type = '') { const a = $('l-alert'); a.className = 'alert ' + type; a.textContent = msg; a.hidden = !msg; }
+
+async function goFs() {
+  if (document.fullscreenElement) return true;
+  try { await document.documentElement.requestFullscreen(); return true; } catch (e) { return false; }
+}
+const exitFs = () => { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); };
+
+// ---------- Mulai ujian ----------
+async function start() {
+  const nama = $('f-nama').value.trim(), nis = $('f-nis').value.trim(), kelas = $('f-kelas').value.trim();
+  if (!nama || !nis || !kelas) return setAlert('Nama lengkap, NIS, dan kelas wajib diisi.');
+  if (!$('f-janji').checked) return setAlert('Centang pernyataan kejujuran terlebih dahulu.');
+  const old = store.get('s:' + nis);
+  if (old && old.status === 'blocked') return setAlert(`Lembar ujian dengan NIS “${nis}” terblokir karena melebihi batas pelanggaran. Silakan hubungi pengawas ujian.`);
+  if (old && old.status === 'done') return setAlert(`Peserta dengan NIS “${nis}” sudah menyelesaikan ujian.`);
+  if (!(await goFs())) return setAlert('Browser menolak mode layar penuh. Gunakan Chrome atau Edge di laptop/PC, lalu coba lagi.');
+  S = old || { nama, nis, kelas, start: Date.now(), answers: {}, viol: [], status: 'active' };
+  persist(); cur = 0; begin();
+}
+
+function begin() {
+  live = true; lastV = Date.now();
+  document.body.classList.add('locked');
+  $('kiosk-bar').hidden = false; $('who').textContent = S.nama;
+  vc(); show('s-exam'); renderQ(); renderGrid();
+  clearInterval(timer); tick(); timer = setInterval(tick, 1000); scrollTo(0, 0);
+}
+
+function vc() {
+  const n = S.viol.length, e = $('vc');
+  e.textContent = `Pelanggaran ${n}/${MAX_VIOLATIONS}`; e.classList.toggle('hot', n > 0);
+}
+
+function tick() {
+  const left = S.start + EXAM_MINUTES * 60000 - Date.now();
+  if (left <= 0) return finish();
+  const m = Math.floor(left / 60000), s = Math.floor(left % 60000 / 1000);
+  $('tl').textContent = String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+  $('tl').classList.toggle('low', left < 300000);
+  if (!document.fullscreenElement && $('ov-viol').hidden) violate('Keluar dari mode layar penuh');
+}
+
+// ---------- Pelanggaran ----------
+function violate(reason) {
+  if (!live) return;
+  const now = Date.now();
+  if (now - lastV < 1500) return;          // satu aksi bisa memicu beberapa event, hitung sekali
+  lastV = now;
+  S.viol.push({ t: now, r: reason });
+  if (S.viol.length >= MAX_VIOLATIONS) { S.status = 'blocked'; persist(); return endExam(); }
+  persist(); vc();
+  const n = S.viol.length;
+  $('v-reason').textContent = reason;
+  $('v-info').textContent = `Ini pelanggaran ke-${n} dari ${MAX_VIOLATIONS}. Sisa kesempatan: ${MAX_VIOLATIONS - n}. Jika mencapai ${MAX_VIOLATIONS} pelanggaran, lembar ujian Anda akan terblokir.`;
+  $('v-err').hidden = true; $('ov-viol').hidden = false;
+}
+
+// ---------- Selesai / terblokir ----------
+function finish() {
+  let ok = 0;
+  QUESTIONS.forEach(q => { if (S.answers[qk(q)] === q.answer) ok++; });
+  const ans = QUESTIONS.filter(q => S.answers[qk(q)]).length;
+  Object.assign(S, { status: 'done', benar: ok, dijawab: ans, nilai: Math.round(ok / QUESTIONS.length * 100), selesai: Date.now() });
+  persist(); endExam();
+}
+
+function endExam() {
+  live = false; clearInterval(timer); exitFs();
+  document.body.classList.remove('locked');
+  ['ov-viol', 'ov-conf', 'kiosk-bar'].forEach(i => $(i).hidden = true);
+  const blocked = S.status === 'blocked', T = QUESTIONS.length;
+  $('e-title').textContent = blocked ? 'Ujian Terblokir' : 'Ujian Selesai';
+  $('e-sub').textContent = `${S.nama} • NIS ${S.nis} • ${S.kelas}`;
+  const a = $('e-alert');
+  a.className = 'alert ' + (blocked ? '' : 'ok');
+  a.textContent = blocked
+    ? `Anda telah mencapai ${MAX_VIOLATIONS} kali pelanggaran sehingga lembar ujian dikunci. Silakan hubungi guru atau pengawas ujian.`
+    : 'Jawaban Anda sudah tersimpan. Terima kasih, semoga hasilnya berkah.';
+  $('e-stats').innerHTML = blocked ? '' :
+    `<div class="st main"><b>${S.nilai}</b><span>Nilai Akhir</span></div>` +
+    `<div class="st"><b>${S.benar}</b><span>Benar</span></div>` +
+    `<div class="st"><b>${S.dijawab - S.benar}</b><span>Salah</span></div>` +
+    `<div class="st"><b>${T - S.dijawab}</b><span>Tidak dijawab</span></div>` +
+    `<div class="st"><b>${S.viol.length}</b><span>Pelanggaran</span></div>`;
+  $('e-log').innerHTML = S.viol.length
+    ? S.viol.map(v => `<li>${new Date(v.t).toLocaleTimeString('id-ID')} – ${v.r}</li>`).join('')
+    : '<li>Tidak ada pelanggaran.</li>';
+  show('s-end'); scrollTo(0, 0);
+}
+
+// ---------- Tampilan soal ----------
+function renderQ() {
+  const q = QUESTIONS[cur], sel = S.answers[qk(q)];
+  $('q-no').textContent = `Soal ${cur + 1} dari ${QUESTIONS.length}`;
+  $('q-bab').textContent = `Bab ${q.bab}`;
+  $('q-body').innerHTML =
+    `<p class="qt">${q.text}</p>` +
+    (q.arabic ? `<div class="ar"><p class="arabic-text">${q.arabic}</p></div>` : '') +
+    (q.textAfter ? `<p class="qt">${q.textAfter}</p>` : '') +
+    '<div class="opts">' + ['A', 'B', 'C', 'D', 'E'].filter(k => q.options[k]).map(k =>
+      `<button type="button" class="opt${sel === k ? ' on' : ''}" data-k="${k}"><span class="k">${k}</span><span>${q.options[k]}</span></button>`).join('') + '</div>';
+  $('b-prev').disabled = cur === 0;
+  $('b-next').disabled = cur === QUESTIONS.length - 1;
+}
+function renderGrid() {
+  $('grid').innerHTML = QUESTIONS.map((q, i) =>
+    `<button type="button" class="num${S.answers[qk(q)] ? ' done' : ''}${i === cur ? ' cur' : ''}" data-i="${i}">${i + 1}</button>`).join('');
+  $('prog').textContent = `${Object.keys(S.answers).length} / ${QUESTIONS.length}`;
+}
+function go(i) { cur = Math.max(0, Math.min(QUESTIONS.length - 1, i)); renderQ(); renderGrid(); scrollTo(0, 0); }
+
+$('q-body').addEventListener('click', e => {
+  const b = e.target.closest('.opt'); if (!b || !live) return;
+  S.answers[qk(QUESTIONS[cur])] = b.dataset.k; persist(); renderQ(); renderGrid();
+});
+$('grid').addEventListener('click', e => { const b = e.target.closest('.num'); if (b && live) go(+b.dataset.i); });
+$('b-prev').onclick = () => go(cur - 1);
+$('b-next').onclick = () => go(cur + 1);
+$('b-finish').onclick = () => {
+  const n = Object.keys(S.answers).length, T = QUESTIONS.length;
+  $('c-info').textContent = `Anda menjawab ${n} dari ${T} soal` + (n < T ? `, masih ada ${T - n} soal yang belum dijawab.` : '.') + ' Setelah dikumpulkan, jawaban tidak dapat diubah.';
+  $('ov-conf').hidden = false;
+};
+$('b-cancel').onclick = () => $('ov-conf').hidden = true;
+$('b-ok').onclick = finish;
+$('b-return').onclick = async () => {
+  if (await goFs()) $('ov-viol').hidden = true;
+  else { $('v-err').textContent = 'Gagal masuk layar penuh. Tekan tombol sekali lagi.'; $('v-err').hidden = false; }
+};
+$('btn-start').onclick = start;
+
+// ---------- Deteksi pelanggaran ----------
+const R_COPY = 'Menyalin atau memotong teks (copy)', R_PRINT = 'Mencetak atau menyimpan halaman', R_SHOT = 'Mengambil tangkapan layar';
+document.addEventListener('fullscreenchange', () => { if (live && !document.fullscreenElement) violate('Keluar dari mode layar penuh'); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) violate('Berpindah tab atau meminimalkan jendela'); });
+window.addEventListener('blur', () => violate('Meninggalkan halaman ujian (pindah tab atau jendela)'));
+window.addEventListener('beforeprint', () => violate(R_PRINT));
+['copy', 'cut'].forEach(t => document.addEventListener(t, e => { if (!live) return; e.preventDefault(); violate(R_COPY); }));
+['contextmenu', 'dragstart'].forEach(t => document.addEventListener(t, e => { if (live) e.preventDefault(); }));
+document.addEventListener('keydown', e => {
+  if (!live) return;
+  const c = e.ctrlKey || e.metaKey;
+  if (c && (e.code === 'KeyC' || e.code === 'KeyX')) { e.preventDefault(); violate(R_COPY); }
+  else if (c && e.code === 'KeyP') { e.preventDefault(); violate(R_PRINT); }
+  else if (e.metaKey && e.shiftKey && ['KeyS', 'Digit3', 'Digit4', 'Digit5'].includes(e.code)) violate(R_SHOT);
+  else if (e.code === 'PrintScreen') violate(R_SHOT);
+});
+document.addEventListener('keyup', e => {
+  if (live && e.code === 'PrintScreen') { violate(R_SHOT); try { navigator.clipboard.writeText(' '); } catch (_) {} }
+});
+
+// ---------- Inisialisasi & pemulihan sesi ----------
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.mx').forEach(e => e.textContent = MAX_VIOLATIONS);
+  $('tot').textContent = EXAM_MINUTES + ' Menit';
+  $('l-sub').textContent = `Asesmen Akhir Semester • Kelas XI • Bab 1 – Bab 6 • ${QUESTIONS.length} soal • ${EXAM_MINUTES} menit`;
+  const nis = store.get('active'), old = nis && store.get('s:' + nis);
+  if (old && old.status === 'active') {   // halaman ditutup / di-refresh saat ujian = pelanggaran
+    old.viol.push({ t: Date.now(), r: 'Halaman ditutup atau dimuat ulang saat ujian berlangsung' });
+    if (old.viol.length >= MAX_VIOLATIONS) {
+      old.status = 'blocked'; persist(old);
+      return setAlert(`Lembar ujian atas nama ${old.nama} terblokir karena mencapai ${MAX_VIOLATIONS} pelanggaran. Silakan hubungi pengawas ujian.`);
+    }
+    persist(old);
+    $('f-nama').value = old.nama; $('f-nis').value = old.nis; $('f-kelas').value = old.kelas;
+    $('btn-start').textContent = 'Lanjutkan Ujian (Layar Penuh)';
+    setAlert(`Sesi ujian Anda sebelumnya masih berjalan. Memuat ulang atau menutup halaman dicatat sebagai pelanggaran (${old.viol.length}/${MAX_VIOLATIONS}). Setujui pernyataan di bawah, lalu lanjutkan.`, 'warn');
+  }
+});
+</script>
+</body>
+</html>
